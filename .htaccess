@@ -1,0 +1,35 @@
+# ==============================================================
+# Apache Configuration & Security Settings
+# ==============================================================
+
+# Prevent directory index listings
+Options -Indexes
+
+# Set UTF-8 encoding
+AddDefaultCharset UTF-8
+
+# Protect sensitive database & system files
+<FilesMatch "(^#.*#|\.(bak|config|dist|fla|inc|ini|log|psd|sh|sql|sw[op]|env))$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# ==============================================================
+# PHP Upload & Execution Limits (50 MB support)
+# ==============================================================
+<IfModule mod_php.c>
+    php_flag  display_errors       Off
+    php_flag  log_errors           On
+    php_value upload_max_filesize  50M
+    php_value post_max_size        55M
+    php_value max_execution_time   300
+    php_value max_input_time       300
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag  display_errors       Off
+    php_flag  log_errors           On
+    php_value upload_max_filesize  50M
+    php_value post_max_size        55M
+    php_value max_execution_time   300
+    php_value max_input_time       300
+</IfModule>
