@@ -2,7 +2,7 @@
 
 A responsive personal portfolio for **Arnold A. Malon Jr.**, a 4th-year BS Computer Science student (BSCS 4-B) at Iloilo Science and Technology University, who also streams games. It has a public site and a password-protected admin dashboard (a small CMS) for managing the content.
 
-**Stack:** PHP 8+ (no framework), MySQL/MariaDB via PDO, HTML5, CSS3, vanilla JavaScript (ES6+). Font Awesome 6.5 and Google Fonts (Outfit, Inter) load from CDNs. The project is built to run on XAMPP.
+**Stack:** PHP 8+ (no framework), MySQL/MariaDB via PDO, HTML5 (including static `.html` error pages), CSS3, vanilla JavaScript (ES6+). Font Awesome 6.5 and Google Fonts (Outfit, Inter) load from CDNs. The project is built to run on XAMPP.
 
 ---
 
@@ -19,6 +19,7 @@ A responsive personal portfolio for **Arnold A. Malon Jr.**, a 4th-year BS Compu
 - **My Setup** with a battlestation photo gallery and 11 hardware component cards, each with an image, category badge, icon and spec. Client-side filter pills switch between *All (11)*, *Core Hardware* and *Peripherals & Display*.
 - **Achievements** listing the Dean's Lister recognitions for 1st Year 1st Sem and 2nd Year 1st Sem.
 - **Contact** with contact details, social links (Kick, TikTok, Discord, GitHub) and a validated AJAX contact form that saves to MySQL.
+- **Custom error pages** (`404.html`, `403.html`): static HTML pages in the same dark/light theme, shown for missing pages and blocked folders.
 - **Dark / light theme toggle** saved in `localStorage` (key `portfolio_theme`), a sticky header, a mobile hamburger menu, a back-to-top button and toast notifications.
 
 ### Admin dashboard (`/admin`)
@@ -37,6 +38,7 @@ A responsive personal portfolio for **Arnold A. Malon Jr.**, a 4th-year BS Compu
 portfolio/
 ├── index.php, about.php, skills.php, projects.php,
 │   my-setup.php, achievements.php, contact.php   # Public pages
+├── 404.html, 403.html                            # Static custom error pages (HTML only, inline CSS)
 ├── contact_process.php                           # Contact form endpoint (JSON + POST fallback)
 ├── admin/
 │   ├── login.php / logout.php / auth.php         # Authentication + session guard
@@ -56,7 +58,7 @@ portfolio/
 │   ├── js/script.js                              # Theme, nav, form validation, toasts
 │   ├── images/                                   # Static images (components, setup, project GIF)
 │   └── uploads/                                  # Admin-uploaded media (components, setup, projects, profile)
-└── .htaccess                                     # Security + upload limits
+└── .htaccess                                     # Security, upload limits, custom error pages
 ```
 
 ---
@@ -96,6 +98,9 @@ Database `personal_portfolio` (InnoDB, utf8mb4). Tables defined in `database/per
 ### Configuration
 Database credentials are constants at the top of `config/database.php` (and `admin/setup.php`): host `localhost`, port `3306`, database `personal_portfolio`, user `root`, empty password. Change them for any non-local setup.
 
+### Custom error pages
+`.htaccess` maps `404` and `403` errors to `404.html` and `403.html` with `ErrorDocument`. These paths start at the web root, so if the site runs in a subfolder (for example `http://localhost/portfolio/` on XAMPP), change them to `/portfolio/404.html` and `/portfolio/403.html`. Update the "Back to Home" link (`href="/"`) in both HTML files the same way.
+
 ### Admin login
 - URL: `http://localhost/portfolio/admin/login.php`
 - Default username: `admin`
@@ -113,6 +118,7 @@ Database credentials are constants at the top of `config/database.php` (and `adm
 - CSRF tokens on admin forms and the login form.
 - Admin pages guarded by `admin/auth.php`; deletes require POST.
 - Uploads validated by extension, size (50 MB default) and MIME type via `finfo`, and stored under random filenames. Images (JPG, PNG, WEBP, GIF, AVIF, BMP, TIFF, SVG, ICO) and videos (MP4, MOV, AVI, MKV, WEBM and more) are accepted.
+- Custom `403.html` and `404.html` pages replace the default Apache errors, so blocked folders and missing files show a friendly page.
 - `.htaccess` disables directory listing, blocks direct access to `.sql`, `.env`, `.ini`, `.log` and similar files, and sets PHP upload limits (50 MB upload, 55 MB POST).
 
 **To do before going public**

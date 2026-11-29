@@ -8,6 +8,11 @@ Options -Indexes
 # Set UTF-8 encoding
 AddDefaultCharset UTF-8
 
+# Custom error pages (paths are from the web root; if the site lives in a
+# subfolder, e.g. /portfolio/, change them to /portfolio/404.html etc.)
+ErrorDocument 404 /404.html
+ErrorDocument 403 /403.html
+
 # Protect sensitive database & system files
 <FilesMatch "(^#.*#|\.(bak|config|dist|fla|inc|ini|log|psd|sh|sql|sw[op]|env))$">
     Order allow,deny
