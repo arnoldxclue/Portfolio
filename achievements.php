@@ -2,7 +2,7 @@
 /**
  * Personal Portfolio - Achievements Page
  * Arnold A. Malon Jr. - 4th-Year BS Computer Science Student
- * Note: Only genuine Dean's List recognitions are included.
+ * Includes Dean's List recognitions (database-driven) and earned certifications.
  */
 
 define('PAGE_TITLE', 'Academic Recognition | Arnold A. Malon Jr.');
@@ -69,5 +69,57 @@ require_once __DIR__ . '/includes/navbar.php';
         </div>
     </div>
 </section>
+
+<!-- Certifications Section -->
+<section class="section" style="padding-top: 30px;">
+    <div class="container">
+        <div class="section-header" style="margin-bottom: 32px;">
+            <div class="section-badge"><i class="fa-solid fa-certificate"></i> Certifications</div>
+            <h2 class="section-title">Professional <span>Certificates</span></h2>
+        </div>
+
+        <div class="certificate-grid">
+            <div class="certificate-card">
+                <button type="button" class="certificate-thumb" data-lightbox="assets/images/certificates/cisco-data-science-essentials-python.jpg" aria-label="View certificate full size">
+                    <img src="assets/images/certificates/cisco-data-science-essentials-python.jpg"
+                         alt="Certificate of completion: Data Science Essentials with Python, awarded to Arnold Malon by Cisco Networking Academy"
+                         loading="lazy">
+                    <span class="certificate-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> View</span>
+                </button>
+                <div class="certificate-body">
+                    <span class="recognition-term">
+                        <i class="fa-regular fa-calendar-check" style="margin-right: 4px;"></i>
+                        30 Nov 2026
+                    </span>
+                    <h3 class="recognition-title">Data Science Essentials with Python</h3>
+                    <p class="recognition-desc">Offered by Cisco Networking Academy. Covers the fundamentals of data analysis and data science workflows using Python.</p>
+                    <p class="certificate-id">Cert ID: c1b93dbf-8979-4f6c-96cc-aeb3ee65f98c</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Certificate Lightbox -->
+<div class="lightbox" id="certLightbox" hidden>
+    <button type="button" class="lightbox-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <img src="" alt="Certificate full size">
+</div>
+
+<script>
+(function () {
+    var box = document.getElementById('certLightbox');
+    var img = box.querySelector('img');
+    function close() { box.hidden = true; img.src = ''; }
+    document.querySelectorAll('[data-lightbox]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            img.src = btn.getAttribute('data-lightbox');
+            box.hidden = false;
+        });
+    });
+    box.addEventListener('click', function (e) { if (e.target !== img) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
+})();
+</script>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
